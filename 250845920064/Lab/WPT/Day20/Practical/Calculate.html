@@ -60,46 +60,42 @@
     </div>
     
     <script>
-        // Store all entered numbers in an array (optional but good practice)
+        
         let enteredNumbers = [];
-        // Main function to display the number and add it to the table
+        
         function displayAndAddToTable(){
-            // 1. Get the value from the input field (ID 'num')
+           
             let numb = document.getElementById("num").value;
 
-            // Basic validation: Check if the input is not empty
+            
             if (numb === "") {
                 alert("Please enter a number.");
-                return; // Stop the function if no number is entered
+                return; 
             }
 
-            // Convert the string input to a number
+            
             let numberValue = parseFloat(numb);
             
-            // Add the number to our array
+          
             enteredNumbers.push(numberValue);
 
-            // 2. CORRECTION: Fix the typo in document.getElementById("h").innerHTML=numb;
-            // It was previously 'documnet'
+            
             document.getElementById("h").innerHTML = "Last Entered: " + numberValue;
             
-            // 3. NEW FUNCTIONALITY: Add the number to the table
+           
             const tableBody = document.getElementById("tablebody");
             
-            // Create a new table row element
+          
             const newRow = tableBody.insertRow();
             
-            // Create a new cell (td)
+           
             const newCell = newRow.insertCell();
-            
-            // Set the cell's content to the entered number
             newCell.textContent = numberValue;
             
-            // 4. NEW FUNCTIONALITY: Clear the input field after successful entry
+          
             document.getElementById("num").value = "";
 
-            // Optional: Log to console
-            console.log("Number entered and added to table:", numberValue);
+           
         }
 
     </script>
